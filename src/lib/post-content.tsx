@@ -216,6 +216,40 @@ const Paragraph = ({ children }: ParagraphProps) => {
     );
   }
 
+  // noteより控えめな補足
+  if (typeof children === 'string' && children.startsWith(':::info')) {
+    const lines = children
+      .split('\n')
+      .filter((line) => line !== ':::info' && line !== ':::');
+
+    return (
+      <div className="my-8 flex gap-3 rounded-md border border-neutral-700 bg-neutral-900 p-4 text-neutral-300">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="mt-1 h-5 w-5 shrink-0 text-neutral-400"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4" />
+          <path d="M12 8h.01" />
+        </svg>
+        <div className="flex flex-col gap-1">
+          {lines.map((line, index) => (
+            <p key={index} className="not-prose">
+              {line}
+            </p>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return <p className="my-8">{children}</p>;
 };
 
