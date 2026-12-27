@@ -6,6 +6,7 @@ import {
   Children,
   ClassAttributes,
   HTMLAttributes,
+  ImgHTMLAttributes,
   ReactNode,
   Suspense,
   isValidElement,
@@ -139,10 +140,30 @@ const Anchor = ({ href, children, ...props }: AnchorProps) => {
   );
 };
 
+type ImgProps = ClassAttributes<HTMLImageElement> &
+  ImgHTMLAttributes<HTMLImageElement> &
+  ExtraProps;
+
+// `![alt](url "400")` のようにtitleが数字だけの場合は、幅(px)として扱う
+const Img = ({ node: _node, title, alt, style, ...props }: ImgProps) => {
+  const width = title && /^\d+$/.test(title) ? Number(title) : undefined;
+
+  return (
+    // 外部ホストの画像を扱うため意図的にimgタグを使用
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      {...props}
+      alt={alt ?? ''}
+      title={width ? undefined : title}
+      style={width ? { ...style, width, maxWidth: '100%' } : style}
+    />
+  );
+};
+
 const isImage = (children: ReactNode) => {
   if (Array.isArray(children)) {
     return children.some((child) => {
-      return child.type === 'img';
+      return child.type === 'img' || child.type === Img;
     });
   }
   return false;
@@ -271,6 +292,7 @@ export const ReactMarkdownComponents = {
   h2: H2,
   a: Anchor,
   p: Paragraph,
+  img: Img,
   code: CodeBlock,
   pre: Pre,
 };
