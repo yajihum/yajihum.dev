@@ -31,7 +31,7 @@ export default function Blog() {
   return (
     <section className="grid grid-cols-1 gap-20 pt-10 pb-6 md:pt-16">
       <PostsListByTag tag="Tech" />
-      <PostsListByTag tag="Life" />
+      {/* <PostsListByTag tag="Life" /> */}
     </section>
   );
 }

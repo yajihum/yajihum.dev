@@ -1,7 +1,7 @@
 ---
 title: 'ライブで初めて泣いた'
 description: '2022/02/08に行ったヨルシカのライブについての記録'
-published: true
+published: false
 pubDate: '2023/02/24'
 tags: ['private']
 icon: 'smilieys/80'
